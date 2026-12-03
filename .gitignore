@@ -17,5 +17,4 @@ desktop.ini
 *.swp
 
 # 本机辅助脚本（不入库）
-check_server.ps1
-check_git.ps1
+*.ps1
