@@ -1,0 +1,21 @@
+# Hugo 构建产物
+/public/
+
+# 本地预览/临时文件
+/resources/_gen/
+.hugo_build.lock
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+
+# 本机辅助脚本（不入库）
+check_server.ps1
+check_git.ps1
