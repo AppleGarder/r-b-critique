@@ -5,6 +5,10 @@ title = '我的博客'
 theme = 'PaperMod'
 enableRobotsTXT = true
 
+# 生成 search/index.json，供站内搜索使用
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
 [params]
   env = 'production'
   description = '文章汇总 · 以链接形式分享'
