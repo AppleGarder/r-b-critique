@@ -22,7 +22,7 @@ timeZone = 'Asia/Shanghai'
 
   [params.homeInfoParams]
     Title = '评论 · 批判 · 论战'
-    Content = '本站文章以「大字报社论」体例排版，引文、论断、口号、结语立场鲜明。欢迎阅读，也欢迎驳论。'
+    Content = "欢迎阅读，欢迎驳论。\n\n知乎@他们叫我黑军"
 
 [menu]
   [[menu.main]]
