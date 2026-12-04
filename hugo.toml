@@ -45,3 +45,7 @@ enableRobotsTXT = true
     name = '关于'
     url = '/about/'
     weight = 40
+
+# 允许文章正文中的 raw HTML（大字报式排版依赖）
+[markup.goldmark.renderer]
+  unsafe = true

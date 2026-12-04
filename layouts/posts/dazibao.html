@@ -1,173 +1,261 @@
 {{- define "main" }}
+{{- $svgstar := "★" }}
+{{- $svgAnarchy := "Ⓐ" }}
 <style>
-  /* ===== 马列毛主义大字报式排版 ===== */
-  .dazibao-stage {
-    background:
-      radial-gradient(circle at 12% 8%, rgba(200,16,46,0.10) 0, transparent 22%),
-      radial-gradient(circle at 88% 92%, rgba(200,16,46,0.10) 0, transparent 24%),
-      #f5ecd7;
-    border: 5px double #c8102e;
-    border-radius: 6px;
-    padding: 0;
-    margin: 1.4em auto;
-    max-width: 960px;
-    box-shadow: 0 6px 24px rgba(0,0,0,.28), inset 0 0 60px rgba(200,16,46,.06);
-    position: relative;
-    overflow: hidden;
-  }
-  .dazibao-stage::before {
-    content: "";
-    position: absolute;
-    inset: 6px;
-    border: 2px solid #c8102e;
-    border-radius: 3px;
-    pointer-events: none;
-    opacity: .55;
-  }
-  /* 顶部横幅 */
-  .dazibao-banner {
-    background: linear-gradient(180deg, #d81e3d 0%, #c8102e 55%, #9c0c24 100%);
-    color: #fff;
-    text-align: center;
-    padding: 18px 16px 16px;
-    border-bottom: 4px solid #8f0d22;
-    position: relative;
-  }
-  .dazibao-stars {
-    font-size: 1.1rem;
-    letter-spacing: .9em;
-    color: #ffd54a;
-    text-shadow: 0 0 6px rgba(255,213,74,.8);
-    margin-bottom: 4px;
-  }
-  .dazibao-banner h1 {
-    margin: 0;
-    font-family: "SimHei","Heiti SC","Microsoft YaHei",sans-serif;
-    font-size: clamp(1.5rem, 4vw, 2.6rem);
-    font-weight: 900;
-    color: #fff;
-    line-height: 1.45;
-    letter-spacing: .08em;
-    text-shadow: 3px 3px 0 rgba(0,0,0,.45), -1px -1px 0 rgba(0,0,0,.25);
-  }
-  .dazibao-subline {
-    margin-top: 10px;
-    color: #ffe9a8;
-    font-family: "SimHei",sans-serif;
-    font-size: .95rem;
-    letter-spacing: .25em;
-    text-shadow: 1px 1px 0 rgba(0,0,0,.5);
-  }
-  .dazibao-meta {
-    margin-top: 8px;
-    color: #ffd9d9;
-    font-size: .85rem;
-    letter-spacing: .1em;
-    opacity: .9;
-  }
-  /* 正文 */
-  .dazibao-body {
-    padding: 28px 26px 30px;
-    position: relative;
-  }
-  .dazibao-body p {
-    font-family: "FangSong","STFangsong","KaiTi","STKaiti",serif;
-    font-size: 1.14rem;
-    line-height: 2.05;
-    color: #1a1a1a;
-    text-align: justify;
-    text-indent: 2em;
-    margin: 0 0 1.05em;
-  }
-  .dazibao-body p:first-of-type::first-letter {
-    font-family: "SimHei",sans-serif;
-    font-size: 1.55em;
-    color: #c8102e;
-    font-weight: 900;
-  }
-  .dazibao-body a {
-    color: #a3122c;
-    text-decoration: underline;
-    text-decoration-color: rgba(163,18,44,.5);
-    text-underline-offset: 3px;
-  }
-  .dazibao-body a:hover { color: #e0455f; }
-  /* 强调段（感叹号较多的批判句）不加额外处理，保持正文 */
-  /* 底部标语 */
-  .dazibao-footer {
-    text-align: center;
-    padding: 14px 16px 20px;
-    border-top: 3px solid #c8102e;
-    background: linear-gradient(180deg, #f5ecd7, #efe0bd);
-    position: relative;
-  }
-  .dazibao-footer .slogan {
-    display: inline-block;
-    background: #c8102e;
-    color: #ffd54a;
-    font-family: "SimHei",sans-serif;
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: .3em;
-    padding: 8px 22px;
-    border-radius: 2px;
-    box-shadow: 2px 3px 0 rgba(0,0,0,.3);
-  }
-  .dazibao-footer .endmark {
-    display: block;
-    margin-top: 12px;
-    font-family: "SimHei",sans-serif;
-    font-size: .9rem;
-    color: #8f0d22;
-    letter-spacing: .2em;
-  }
-  /* 文章标签 */
-  .dazibao-tags {
-    margin-top: 14px;
-    text-align: center;
-  }
-  .dazibao-tags a {
-    display: inline-block;
-    background: #c8102e;
-    color: #fff !important;
-    font-family: "SimHei",sans-serif;
-    font-size: .82rem;
-    padding: 3px 12px;
-    margin: 0 4px;
-    border-radius: 2px;
-    text-decoration: none !important;
-    letter-spacing: .08em;
-  }
-  .dazibao-tags a:hover { background: #e0455f; }
-  @media (max-width: 600px) {
-    .dazibao-body { padding: 18px 14px 20px; }
-    .dazibao-body p { font-size: 1.06rem; }
-  }
+/* ============ 大字报终极版：老派革命海报 × 新左派激进设计 × 反叛/无政府 ============ */
+:root{
+  --dq-red:#b00000;
+  --dq-red-deep:#7a0000;
+  --dq-paper:#efe6cd;
+  --dq-paper-dark:#e2d4b0;
+  --dq-ink:#141414;
+  --dq-chalk:#f5f0e0;
+}
+
+/* —— 文章整体：旧纸张 + 温和做旧 —— */
+.dazibao-post{
+  --p:28px;
+  position:relative;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(176,0,0,.05), transparent 50%),
+    radial-gradient(ellipse at 85% 90%, rgba(122,0,0,.06), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(120,90,40,.02) 0 2px, transparent 2px 4px),
+    var(--dq-paper);
+  color:var(--dq-ink);
+  border:5px double var(--dq-red);
+  outline:2px solid var(--dq-red-deep);
+  outline-offset:4px;
+  margin:34px auto;
+  padding:36px var(--p) 30px;
+  max-width:860px;
+  font-family:"STZhongsong","SimSun","Songti SC","Noto Serif SC",serif;
+  line-height:1.95;
+  box-shadow:0 6px 40px rgba(60,20,0,.18);
+}
+/* A 符号水印（无政府主义） */
+.dazibao-post::before{
+  content:"Ⓐ";
+  position:absolute; left:8px; top:6px;
+  font-size:26px; color:rgba(176,0,0,.18);
+  transform:rotate(-12deg);
+  font-family:Arial,sans-serif;
+}
+.dazibao-post::after{
+  content:"★ ★ ★";
+  position:absolute; right:10px; bottom:8px;
+  letter-spacing:.4em; font-size:15px;
+  color:rgba(176,0,0,.25);
+}
+
+/* —— 顶部：红旗浪边 + 五角星 + 日期 —— */
+.dazibao-masthead{
+  position:relative;
+  text-align:center;
+  margin:-14px calc(var(--p) * -1) 26px;
+  padding:22px 20px 26px;
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 8px, transparent 8px 16px),
+    repeating-linear-gradient(180deg, var(--dq-red) 0 10px, var(--dq-red-deep) 10px 20px);
+  color:var(--dq-chalk);
+}
+.dazibao-masthead::after{ /* 波浪纸边 */
+  content:"";
+  position:absolute; left:0; right:0; bottom:-10px; height:20px;
+  background:
+    radial-gradient(circle at 14px -6px, transparent 14px, var(--dq-red-deep) 15px) 0 0/56px 20px repeat-x;
+}
+.dazibao-stars{
+  font-size:22px; letter-spacing:.55em; color:#ffd24a;
+  text-shadow:0 1px 0 rgba(0,0,0,.35);
+  margin-bottom:4px;
+}
+.dazibao-kicker{
+  font-family:"FangSong","STFangsong",serif;
+  font-size:13px; letter-spacing:.5em; color:#ffe9b0;
+  margin:4px 0 0;
+  text-transform:uppercase;
+}
+.dazibao-title{
+  margin:6px 0 4px;
+  font-family:"SimHei","Heiti SC","Microsoft YaHei",sans-serif;
+  font-size:clamp(24px, 4.6vw, 40px);
+  font-weight:900;
+  line-height:1.35;
+  letter-spacing:.06em;
+  color:#fff;
+  text-shadow:2px 2px 0 rgba(0,0,0,.55), -2px -1px 0 rgba(122,0,0,.25);
+  word-break:break-word;
+}
+.dazibao-date{
+  margin-top:8px;
+  font-family:"KaiTi","STKaiti",serif;
+  font-size:14px; letter-spacing:.2em; color:#ffe9b0;
+}
+
+/* —— 页脚：粗黑横条 + 印章 —— */
+.dazibao-footer{
+  margin-top:38px;
+  border-top:3px solid var(--dq-red);
+  padding-top:16px;
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  font-family:"KaiTi","STKaiti",serif; color:var(--dq-red-deep);
+}
+.dazibao-seal{
+  flex:0 0 auto;
+  border:3px solid var(--dq-red);
+  color:var(--dq-red);
+  background:rgba(176,0,0,.06);
+  padding:4px 12px;
+  font-size:15px; letter-spacing:.15em;
+  transform:rotate(-4deg);
+  box-shadow:0 0 0 2px rgba(176,0,0,.15);
+}
+.dazibao-end-mark{
+  font-size:20px; font-weight:900; color:var(--dq-red);
+}
+.dazibao-sign{
+  font-size:15px; letter-spacing:.1em; text-align:right;
+}
+
+/* ============ 正文排版（黑体正文 vs 楷体引文，彻底区分） ============ */
+/* 正文：黑体、深墨、常规段 */
+.dazibao-post .dq-body{
+  font-family:"SimHei","Heiti SC","Microsoft YaHei",sans-serif;
+  font-size:16.5px;
+  margin:0 0 14px;
+  text-indent:2em;
+  text-align:justify;
+}
+/* 链接段落 */
+.dazibao-post .dq-link{
+  margin:4px 0 14px;
+  text-indent:0; text-align:center;
+}
+.dazibao-post .dq-link a{
+  color:var(--dq-red-deep);
+  text-decoration:underline; text-decoration-thickness:1px;
+  text-underline-offset:4px;
+  word-break:break-all;
+}
+/* 正文段内红色强调（如结尾红字句） */
+.dazibao-post .dq-body .dq-red{ color:var(--dq-red); font-weight:800; }
+/* 正文里的方正姚体强调 */
+.dazibao-post .dq-body .dq-yaoti{ font-weight:800; color:var(--dq-red-deep); }
+
+/* 引文：乌乡原文 —— 仿「被贴在这儿的旧文纸片」 */
+.dazibao-post .dq-quote{
+  position:relative;
+  margin:26px 12px;
+  padding:16px 22px 16px 30px;
+  font-family:"KaiTi","STKaiti",serif;
+  font-size:16px; line-height:1.9;
+  background:rgba(29,29,29,.055);
+  border-left:6px solid var(--dq-red);
+  border-right:1px solid rgba(122,0,0,.3);
+  box-shadow:-3px 3px 0 rgba(122,0,0,.09);
+  text-align:justify;
+}
+.dazibao-post .dq-quote::before{
+  content:"〝";
+  position:absolute; left:6px; top:-6px;
+  font-size:30px; color:rgba(176,0,0,.35); line-height:1;
+}
+.dazibao-post .dq-quote::after{
+  content:"〞";
+  position:absolute; right:4px; bottom:-10px;
+  font-size:26px; color:rgba(176,0,0,.28); line-height:1;
+}
+/* 引文里的红色关键词 */
+.dazibao-post .dq-quote .dq-red{ color:var(--dq-red); font-weight:700; }
+.dazibao-post .dq-quote strong{ font-weight:700; }
+
+/* 论断段（方正姚体）：黄底 Mark 荧光 + 黑体大 */
+.dazibao-post .dq-arg{
+  font-family:"SimHei","Heiti SC","Microsoft YaHei",sans-serif;
+  font-weight:900; font-size:17.5px;
+  margin:20px 0 14px;
+  padding:3px 8px;
+  background:linear-gradient(transparent 55%, rgba(255,209,0,.5) 55%);
+  text-indent:1em;
+}
+/* 口号段（14pt 方正姚体）：红色大标 */
+.dazibao-post .dq-punch{
+  font-family:"SimHei","Heiti SC","Microsoft YaHei",sans-serif;
+  font-weight:900; font-size:21px; line-height:1.6;
+  color:var(--dq-red);
+  margin:22px 0 14px;
+  text-align:center;
+  letter-spacing:.08em;
+}
+/* 最高峰（16pt）：通栏黑底白字，撕裂边缘 */
+.dazibao-post .dq-climax{
+  position:relative;
+  font-family:"SimHei","Heiti SC","Microsoft YaHei",sans-serif;
+  font-weight:900; font-size:25px; line-height:1.5;
+  color:#fff; text-align:center;
+  margin:26px 0 18px; padding:18px 16px;
+  background:var(--dq-ink);
+  -webkit-clip-path:polygon(0 6px, 100% 0, 100% calc(100% - 8px), 0 100%);
+  clip-path:polygon(0 6px, 100% 0, 100% calc(100% - 8px), 0 100%);
+  letter-spacing:.06em;
+}
+/* 红色口号（EE0000 + 14pt + 粗）：白字红底横幅 + 略斜 */
+.dazibao-post .dq-slogan{
+  font-family:"SimHei","Heiti SC","Microsoft YaHei",sans-serif;
+  font-weight:900; font-size:23px; line-height:1.55;
+  color:#fff; text-align:center;
+  margin:24px 0 16px; padding:14px 12px;
+  background:var(--dq-red);
+  transform:rotate(-.6deg);
+  box-shadow:6px 6px 0 rgba(122,0,0,.28);
+  letter-spacing:.1em;
+}
+.dazibao-post .dq-slogan .dq-red,
+.dazibao-post .dq-slogan .dq-yaoti{
+  color:#fff;
+}
+/* 署名片段的红色（作者名） */
+.dazibao-post .dq-sign .dq-red{ color:var(--dq-red); font-weight:900; }
+/* 署名 Intense Quote */
+.dazibao-post .dq-sign{
+  margin-top:24px; text-align:right;
+  font-family:"KaiTi","STKaiti",serif; font-size:17px; letter-spacing:.08em;
+}
+/* 完 */
+.dazibao-post .dq-end{
+  text-align:center; font-weight:700;
+  margin-top:26px; color:var(--dq-red-deep);
+}
+
+/* 引用块内换行 <br> 保持段落感 */
+.dazibao-post blockquote br{ display:block; margin-bottom:.35em; content:""; }
+
+/* —— 移动端 —— */
+@media (max-width:640px){
+  .dazibao-post{ --p:16px; padding:22px 16px 20px; }
+  .dazibao-post .dq-body{ font-size:15.5px; }
+  .dazibao-footer{ flex-wrap:wrap; }
+}
 </style>
 
-<article class="post-single">
-  <div class="dazibao-stage">
-    <div class="dazibao-banner">
-      <div class="dazibao-stars">★★★★★</div>
-      <h1>{{ .Title }}</h1>
-      <div class="dazibao-subline">—— 革命大字报 · 第壹号 ——</div>
-      <div class="dazibao-meta">{{ .Date.Format "2006年1月2日" }}</div>
+<article class="post-single dazibao-wrap">
+  <div class="dazibao-post">
+    <div class="dazibao-masthead">
+      <div class="dazibao-stars">{{ $svgstar }} {{ $svgstar }} {{ $svgstar }} {{ $svgstar }} {{ $svgstar }}</div>
+      <div class="dazibao-kicker">大字报 · 社论</div>
+      <h1 class="dazibao-title">{{ .Title }}</h1>
+      {{ with .Date }}<div class="dazibao-date">{{ .Format "2006年1月2日" }}</div>{{ end }}
     </div>
 
-    <div class="dazibao-body">
+    <div class="post-content dazibao-content">
       {{ .Content }}
     </div>
 
     <div class="dazibao-footer">
-      <span class="slogan">★ 大字报 ★</span>
-      <span class="endmark">—— 完 ——</span>
-      <div class="dazibao-tags">
-        {{- range (.GetTerms "tags") }}
-        <a href="{{ .Permalink }}">{{ .LinkTitle }}</a>
-        {{- end }}
-      </div>
+      <span class="dazibao-seal">{{ $svgAnarchy }} 大字报 {{ $svgAnarchy }}</span>
+      <span class="dazibao-end-mark">∴</span>
+      {{ with .Params.subtitle }}<span class="dazibao-sign">{{ . }}</span>{{ end }}
     </div>
   </div>
 </article>
-
-{{- end }}{{/* end main */}}
+{{- end }}
