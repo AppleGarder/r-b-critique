@@ -14,6 +14,13 @@
 
 /* —— 文章整体：旧纸张 + 温和做旧 —— */
 .dazibao-post{
+  /* 覆盖 PaperMod 主题变量：确保本页面文字始终为深墨色，不随主题深浅变化 */
+  --content:#141414;
+  --primary:#b00000;
+  --secondary:#7a0000;
+  --link-color:#7a0000;
+  --link-hover:#b00000;
+  color:#141414;
   --p:28px;
   position:relative;
   background:
@@ -118,6 +125,12 @@
 }
 
 /* ============ 正文排版（黑体正文 vs 楷体引文，彻底区分） ============ */
+/* 容器锁定：阻止 PaperMod .post-content 的浅色文字侵入 */
+.dazibao-post .post-content,
+.dazibao-post .post-content p,
+.dazibao-post .post-content blockquote{
+  color:#141414;
+}
 /* 正文：黑体、深墨、常规段 */
 .dazibao-post .dq-body{
   font-family:"SimHei","Heiti SC","Microsoft YaHei",sans-serif;
@@ -125,7 +138,10 @@
   margin:0 0 14px;
   text-indent:2em;
   text-align:justify;
+  color:#141414;
 }
+.dazibao-post .dq-body strong{ color:#141414; }
+.dazibao-post .dq-body a{ color:var(--dq-red-deep); }
 /* 链接段落 */
 .dazibao-post .dq-link{
   margin:4px 0 14px;
@@ -154,6 +170,7 @@
   border-right:1px solid rgba(122,0,0,.3);
   box-shadow:-3px 3px 0 rgba(122,0,0,.09);
   text-align:justify;
+  color:#1c1c1c;
 }
 .dazibao-post .dq-quote::before{
   content:"〝";
@@ -177,6 +194,7 @@
   padding:3px 8px;
   background:linear-gradient(transparent 55%, rgba(255,209,0,.5) 55%);
   text-indent:1em;
+  color:#141414;
 }
 /* 口号段（14pt 方正姚体）：红色大标 */
 .dazibao-post .dq-punch{
@@ -220,12 +238,16 @@
 .dazibao-post .dq-sign{
   margin-top:24px; text-align:right;
   font-family:"KaiTi","STKaiti",serif; font-size:17px; letter-spacing:.08em;
+  color:#1c1c1c;
 }
 /* 完 */
 .dazibao-post .dq-end{
   text-align:center; font-weight:700;
   margin-top:26px; color:var(--dq-red-deep);
 }
+
+/* 页脚文本颜色锁定 */
+.dazibao-post .dazibao-footer{ color:var(--dq-red-deep); }
 
 /* 引用块内换行 <br> 保持段落感 */
 .dazibao-post blockquote br{ display:block; margin-bottom:.35em; content:""; }
