@@ -1,0 +1,260 @@
+/* ============================================================
+   全局站点视觉统一：老派大字报 × 新左派激进 × 反叛/无政府
+   —— 与文章页 .dazibao-post 同源调性：旧纸底 / 革命红 / 黑体楷体
+   挂载：PaperMod 官方扩展点 assets/css/extended/（自动合并到主样式）
+   作用域全局，但不覆盖大字报文章页的内嵌样式（其自带作用域变量）
+   ============================================================ */
+
+/* ---------- 主题变量：亮色（旧纸） ---------- */
+:root {
+  /* 大字报同源三色 */
+  --dq-red:        #b00000;
+  --dq-red-deep:   #7a0000;
+  --dq-paper:      #efe6cd;
+  --dq-paper-dark: #e2d4b0;
+  --dq-ink:        #141414;
+  --dq-chalk:      #f5f0e0;
+
+  /* PaperMod 变量覆盖 */
+  --theme:         #f6efdd;      /* 页面底：旧纸 */
+  --entry:         #fdf7e7;      /* 卡片底：略亮旧纸 */
+  --primary:       var(--dq-red);
+  --secondary:     var(--dq-red-deep);
+  --tertiary:      #c9b98f;
+  --content:       var(--dq-ink);
+  --code-block-bg: #141414;
+  --code-bg:       #efe6cd;
+  --border:        #d8c9a3;
+  --link-color:    #7a0000;
+  --link-hover:    #b00000;
+  --link-underline: 1px;
+  --radius:        2px;
+  --gap:           28px;
+  --header-height: 64px;
+  --main-width:    760px;
+  color-scheme: light;
+}
+
+/* ---------- 主题变量：暗色（夜晚大字报） ---------- */
+:root[data-theme="dark"] {
+  --theme:         #1a1512;
+  --entry:         #241e17;
+  --primary:       #e2574b;
+  --secondary:     #d9a883;
+  --tertiary:      #5a4a36;
+  --content:       #e8dcc0;
+  --code-block-bg: #0e0b08;
+  --code-bg:       #201a14;
+  --border:        #3a3226;
+  --link-color:    #d9a883;
+  --link-hover:    #f0b090;
+  --radius:        2px;
+  color-scheme: dark;
+}
+
+/* ---------- 页面底纹：旧纸细纹 + 两角红晕 ---------- */
+body {
+  background:
+    repeating-linear-gradient(0deg, rgba(120,90,40,.016) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 12% -5%, rgba(176,0,0,.05), transparent 55%),
+    radial-gradient(ellipse at 92% 105%, rgba(122,0,0,.055), transparent 50%),
+    var(--theme);
+}
+
+.list {
+  background: transparent; /* 去掉 PaperMod 的灰底，露出旧纸纹理 */
+}
+
+/* ---------- 顶部导航：红黑简约 ---------- */
+.header {
+  background: color-mix(in srgb, var(--theme) 88%, transparent);
+  border-bottom: 3px double var(--primary);
+  backdrop-filter: blur(3px);
+}
+
+.logo a {
+  font-family: "SimHei", "Heiti SC", "Microsoft YaHei", sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: .06em;
+  color: var(--primary);
+}
+.logo a:hover { color: var(--primary); }
+
+.menu a {
+  font-family: "SimHei", "Heiti SC", "Microsoft YaHei", sans-serif;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.menu .active {
+  border-bottom: 2px solid var(--primary);
+  color: var(--primary);
+}
+.menu .active:hover { color: var(--primary); }
+
+/* ---------- 首页 hero：大字报红横幅 ---------- */
+.home-info.first-entry {
+  position: relative;
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 8px, transparent 8px 16px),
+    repeating-linear-gradient(180deg, var(--dq-red) 0 12px, var(--dq-red-deep) 12px 24px);
+  color: var(--dq-chalk);
+  border: 5px double var(--dq-ink);
+  border-radius: 0;
+  min-height: 250px;
+  padding: 42px 30px 36px;
+  margin: 8px 0 calc(var(--gap) * 1.5) 0;
+  box-shadow: 6px 6px 0 rgba(122,0,0,.25);
+}
+
+.home-info.first-entry::before {
+  content: "★ ★ ★ ★ ★";
+  display: block;
+  font-size: 18px;
+  letter-spacing: .5em;
+  color: #ffd24a;
+  text-shadow: 0 1px 0 rgba(0,0,0,.4);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.home-info.first-entry h1 {
+  font-family: "SimHei", "Heiti SC", "Microsoft YaHei", sans-serif;
+  font-weight: 900;
+  font-size: clamp(26px, 5vw, 42px);
+  line-height: 1.35;
+  color: #fff;
+  text-align: center;
+  letter-spacing: .12em;
+  text-shadow: 2px 2px 0 rgba(0,0,0,.5), -1px -1px 0 rgba(122,0,0,.3);
+  margin: 0 0 14px;
+}
+
+.home-info.first-entry .entry-content {
+  color: #ffe9b0;
+  font-family: "KaiTi", "STKaiti", serif;
+  font-size: 17px;
+  line-height: 1.9;
+  text-align: center;
+  margin: 0;
+}
+.home-info.first-entry .entry-content p {
+  margin-block-start: .5em;
+  margin-block-end: .5em;
+}
+.home-info.first-entry .entry-footer { justify-content: center; }
+
+/* ---------- 文章卡片：旧纸条（首页 + 列表 + 标签） ---------- */
+.post-entry {
+  position: relative;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--primary);
+  border-radius: 0;
+  padding: 20px 24px;
+  box-shadow: 3px 3px 0 rgba(122,0,0,.12);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.post-entry:hover,
+.post-entry:focus-within {
+  transform: translate(-1px, -2px);
+  border-color: var(--primary);
+  border-left-width: 5px;
+  box-shadow: 5px 5px 0 rgba(122,0,0,.22);
+}
+
+.entry-header h2 {
+  font-family: "SimHei", "Heiti SC", "Microsoft YaHei", sans-serif;
+  font-weight: 900;
+  letter-spacing: .03em;
+  color: var(--content);
+  line-height: 1.35;
+  transition: color .2s ease;
+}
+.post-entry:hover .entry-header h2 { color: var(--primary); }
+
+.entry-content {
+  color: #5a5140;
+  font-family: "KaiTi", "STKaiti", serif;
+  font-size: 14.5px;
+}
+:root[data-theme="dark"] .entry-content { color: #b3a888; }
+
+.entry-footer {
+  color: var(--secondary);
+  font-family: "KaiTi", "STKaiti", serif;
+  font-size: 13.5px;
+  letter-spacing: .05em;
+}
+.entry-footer::before {
+  content: "★ ";
+  color: var(--primary);
+}
+
+/* ---------- 列表/标签页标题：粗黑 + 双红线 ---------- */
+.page-header h1 {
+  font-family: "SimHei", "Heiti SC", "Microsoft YaHei", sans-serif;
+  font-weight: 900;
+  letter-spacing: .08em;
+  color: var(--content);
+  display: inline-block;
+  border-bottom: 3px solid var(--primary);
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+
+.page-header .post-description {
+  font-family: "KaiTi", "STKaiti", serif;
+  color: var(--secondary);
+}
+
+/* ---------- 标签云：红色小纸条 ---------- */
+.terms a {
+  border: 1px solid var(--border);
+  background: var(--entry);
+  border-radius: 0;
+  box-shadow: 2px 2px 0 rgba(122,0,0,.1);
+  font-family: "KaiTi", "STKaiti", serif;
+  letter-spacing: .04em;
+  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.terms a:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translate(-1px,-1px);
+  box-shadow: 3px 3px 0 rgba(122,0,0,.18);
+}
+
+/* ---------- 归档页：红点引导 ---------- */
+.archive-posts li a:hover { color: var(--primary); }
+
+/* ---------- 分页 ---------- */
+.pagination a {
+  border: 1px solid var(--border);
+  background: var(--entry);
+  border-radius: 0;
+  box-shadow: 2px 2px 0 rgba(122,0,0,.1);
+}
+.pagination a:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ---------- 页脚：红双线 ---------- */
+.footer {
+  border-top: 3px double var(--primary);
+  font-family: "KaiTi", "STKaiti", serif;
+}
+
+/* ---------- 普通单篇（非大字报）正文 ---------- */
+.post-single .post-content {
+  font-family: "STZhongsong", "SimSun", "Songti SC", "Noto Serif SC", serif;
+  line-height: 1.9;
+}
+
+/* ---------- 移动端微调 ---------- */
+@media (max-width: 640px) {
+  .home-info.first-entry { padding: 30px 18px 26px; }
+  .post-entry { padding: 16px 16px; }
+}

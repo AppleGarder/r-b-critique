@@ -14,15 +14,15 @@ timeZone = 'Asia/Shanghai'
 
 [params]
   env = 'production'
-  description = '文章汇总 · 以链接形式分享'
+  description = '评论 · 批判 · 论战 —— 以大字报社论体例发表的文章'
 
-  # PaperMod 基础外观
-  defaultTheme = 'auto'
+  # 亮色（旧纸）为默认；仍可手动切换暗色（夜晚大字报）
+  defaultTheme = 'light'
   disableThemeToggle = false
 
   [params.homeInfoParams]
-    Title = '欢迎来到我的博客'
-    Content = '这里汇聚我的文章，欢迎点击文章标题阅读。'
+    Title = '评论 · 批判 · 论战'
+    Content = '本站文章以「大字报社论」体例排版，引文、论断、口号、结语立场鲜明。欢迎阅读，也欢迎驳论。'
 
 [menu]
   [[menu.main]]
