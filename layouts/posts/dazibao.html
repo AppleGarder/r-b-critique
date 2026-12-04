@@ -125,10 +125,9 @@
 }
 
 /* ============ 正文排版（黑体正文 vs 楷体引文，彻底区分） ============ */
-/* 容器锁定：阻止 PaperMod .post-content 的浅色文字侵入 */
-.dazibao-post .post-content,
-.dazibao-post .post-content p,
-.dazibao-post .post-content blockquote{
+/* 容器锁定：阻止 PaperMod .post-content 的浅色文字侵入（只锁容器，由子元素继承；
+   避免高特异度覆盖 .dq-climax/.dq-slogan 等自设的白字/红字） */
+.dazibao-post .post-content{
   color:#141414;
 }
 /* 正文：黑体、深墨、常规段 */
@@ -264,7 +263,6 @@
   <div class="dazibao-post">
     <div class="dazibao-masthead">
       <div class="dazibao-stars">{{ $svgstar }} {{ $svgstar }} {{ $svgstar }} {{ $svgstar }} {{ $svgstar }}</div>
-      <div class="dazibao-kicker">大字报 · 社论</div>
       <h1 class="dazibao-title">{{ .Title }}</h1>
       {{ with .Date }}<div class="dazibao-date">{{ .Format "2006年1月2日" }}</div>{{ end }}
     </div>
@@ -274,7 +272,7 @@
     </div>
 
     <div class="dazibao-footer">
-      <span class="dazibao-seal">{{ $svgAnarchy }} 大字报 {{ $svgAnarchy }}</span>
+      <span class="dazibao-seal">{{ $svgAnarchy }} 论战 {{ $svgAnarchy }}</span>
       <span class="dazibao-end-mark">∴</span>
       {{ with .Params.subtitle }}<span class="dazibao-sign">{{ . }}</span>{{ end }}
     </div>
