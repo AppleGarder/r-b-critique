@@ -1,7 +1,7 @@
 baseURL = 'https://r-b-critique.pages.dev/'
 locale = 'zh-cn'
 defaultContentLanguage = 'zh-cn'
-title = '我的博客'
+title = '评论 · 批判 · 论战'
 theme = 'PaperMod'
 enableRobotsTXT = true
 # 时区固定为东八区：front matter 中“仅日期”按本地时间解析，
