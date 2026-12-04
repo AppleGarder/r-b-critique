@@ -4,6 +4,9 @@ defaultContentLanguage = 'zh-cn'
 title = '我的博客'
 theme = 'PaperMod'
 enableRobotsTXT = true
+# 时区固定为东八区：front matter 中“仅日期”按本地时间解析，
+# 否则当天日期的文章会被当作未来文章而不构建（UTC 比北京时间慢 8 小时）
+timeZone = 'Asia/Shanghai'
 
 # 生成 search/index.json，供站内搜索使用
 [outputs]
