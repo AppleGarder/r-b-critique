@@ -52,17 +52,33 @@
   color-scheme: dark;
 }
 
-/* ---------- 页面底纹：旧纸细纹 + 两角红晕 ---------- */
-body {
+/* ============================================================
+   旧纸底纹 —— 必须同时铺在 html / body / .list 三层
+   原因：列表页 body 带 class="list"，PaperMod 用类选择器设定
+   body 背景；若 .list 为 transparent 会露出 html 白底，导致
+   "大面积纯白"。故 html 打底色、body/.list 铺纹理。
+   ============================================================ */
+html {
+  background: var(--theme);
+}
+
+body,
+.list {
   background:
-    repeating-linear-gradient(0deg, rgba(120,90,40,.016) 0 2px, transparent 2px 4px),
-    radial-gradient(ellipse at 12% -5%, rgba(176,0,0,.05), transparent 55%),
-    radial-gradient(ellipse at 92% 105%, rgba(122,0,0,.055), transparent 50%),
+    repeating-linear-gradient(0deg, rgba(120,90,40,.025) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 12% -5%, rgba(176,0,0,.06), transparent 55%),
+    radial-gradient(ellipse at 92% 105%, rgba(122,0,0,.07), transparent 50%),
     var(--theme);
 }
 
-.list {
-  background: transparent; /* 去掉 PaperMod 的灰底，露出旧纸纹理 */
+/* 暗色：微红墨底 + 更淡的细纹 */
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .list {
+  background:
+    repeating-linear-gradient(0deg, rgba(220,180,120,.02) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 12% -5%, rgba(226,87,75,.07), transparent 55%),
+    radial-gradient(ellipse at 92% 105%, rgba(226,87,75,.06), transparent 50%),
+    var(--theme);
 }
 
 /* ---------- 顶部导航：红黑简约 ---------- */
@@ -91,6 +107,11 @@ body {
   color: var(--primary);
 }
 .menu .active:hover { color: var(--primary); }
+
+.menu-btn,
+.menu-btn span {
+  background: var(--primary);
+}
 
 /* ---------- 首页 hero：大字报红横幅 ---------- */
 .home-info.first-entry {
@@ -209,25 +230,162 @@ body {
   color: var(--secondary);
 }
 
-/* ---------- 标签云：红色小纸条 ---------- */
-.terms a {
+/* ---------- 标签云：红色小纸条（类名 terms-tags） ---------- */
+.terms-tags a {
+  display: inline-block;
   border: 1px solid var(--border);
   background: var(--entry);
   border-radius: 0;
+  padding: 5px 12px;
   box-shadow: 2px 2px 0 rgba(122,0,0,.1);
   font-family: "KaiTi", "STKaiti", serif;
   letter-spacing: .04em;
-  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+  color: var(--content);
+  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease, color .15s ease;
 }
-.terms a:hover {
+.terms-tags a:hover {
   border-color: var(--primary);
   color: var(--primary);
   transform: translate(-1px,-1px);
   box-shadow: 3px 3px 0 rgba(122,0,0,.18);
 }
+.terms-tags sup {
+  color: var(--primary);
+  font-size: .8em;
+  margin-inline-start: 2px;
+}
 
-/* ---------- 归档页：红点引导 ---------- */
-.archive-posts li a:hover { color: var(--primary); }
+/* ---------- 归档页：年份红条、月份分隔 ---------- */
+.archive-year {
+  margin-top: 40px;
+}
+.archive-year-header {
+  font-family: "SimHei", "Heiti SC", "Microsoft YaHei", sans-serif;
+  font-weight: 900;
+  letter-spacing: .1em;
+  border-left: 5px solid var(--primary);
+  padding-left: 12px;
+  color: var(--content);
+}
+.archive-year-header a { color: var(--content); }
+.archive-year-header a:hover { color: var(--primary); }
+.archive-count {
+  color: var(--primary);
+  font-family: "SimHei", "Heiti SC", "Microsoft YaHei", sans-serif;
+}
+.archive-month {
+  border-bottom: 1px dashed var(--border);
+}
+.archive-month-header {
+  font-family: "KaiTi", "STKaiti", serif;
+  letter-spacing: .08em;
+  color: var(--secondary);
+}
+.archive-month-header a { color: var(--secondary); }
+.archive-month-header a:hover { color: var(--primary); }
+.archive-entry-title {
+  font-family: "SimHei", "Heiti SC", "Microsoft YaHei", sans-serif;
+  font-weight: 700;
+  color: var(--content);
+}
+.archive-entry:hover .archive-entry-title a,
+.archive-entry-title a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-color: rgba(176,0,0,.4);
+  text-underline-offset: 4px;
+}
+.archive-meta {
+  font-family: "KaiTi", "STKaiti", serif;
+}
+
+/* ---------- 搜索页：旧纸输入框 + 结果纸条 ---------- */
+.searchbox {
+  margin-top: var(--content-gap);
+}
+.searchbox input {
+  background: var(--entry);
+  border: 2px solid var(--border);
+  border-left: 5px solid var(--primary);
+  border-radius: 0;
+  color: var(--content);
+  font-family: "KaiTi", "STKaiti", serif;
+  font-size: 16px;
+  font-weight: normal;
+  padding: 10px 14px;
+  box-shadow: 3px 3px 0 rgba(122,0,0,.12);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.searchbox input:focus {
+  border-color: var(--primary);
+  border-left-width: 5px;
+  box-shadow: 4px 4px 0 rgba(122,0,0,.2);
+}
+.searchbox input::placeholder {
+  color: var(--tertiary);
+}
+.searchResults li {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 0;
+  padding: 10px 16px;
+  font-family: "KaiTi", "STKaiti", serif;
+  color: var(--content);
+  box-shadow: 1px 1px 0 rgba(122,0,0,.08);
+}
+.searchResults li:hover,
+.searchResults li:focus-within {
+  border-color: var(--primary);
+  transform: translate(-1px,-1px);
+  box-shadow: 3px 3px 0 rgba(122,0,0,.18);
+}
+.searchResults li .entry-link:focus {
+  outline: 2px dashed var(--primary);
+  outline-offset: 2px;
+}
+
+/* ---------- 404：大字口号 ---------- */
+.not-found {
+  flex-direction: column;
+  font-family: "SimHei", "Heiti SC", "Microsoft YaHei", sans-serif;
+  font-weight: 900;
+  letter-spacing: .06em;
+  line-height: 1.1;
+  color: var(--primary);
+  text-shadow: 3px 3px 0 rgba(0,0,0,.15);
+}
+.not-found::after {
+  content: "此页不存在";
+  display: block;
+  font-size: 24px;
+  font-weight: 400;
+  font-family: "KaiTi", "STKaiti", serif;
+  letter-spacing: .3em;
+  color: var(--secondary);
+  text-shadow: none;
+  margin-top: 16px;
+}
+
+/* ---------- 普通单篇（关于页等）：标题条 + 楷体正文 ---------- */
+.post-single .page-header h1 {
+  display: block;
+  border-bottom: 3px double var(--primary);
+}
+.post-single .post-content {
+  font-family: "STZhongsong", "SimSun", "Songti SC", "Noto Serif SC", serif;
+  line-height: 1.95;
+}
+.post-single .post-content a {
+  text-decoration: underline;
+  text-decoration-color: rgba(176,0,0,.4);
+  text-underline-offset: 4px;
+}
+.post-single .post-content blockquote {
+  border-left: 4px solid var(--primary);
+  background: var(--entry);
+  font-family: "KaiTi", "STKaiti", serif;
+}
 
 /* ---------- 分页 ---------- */
 .pagination a {
@@ -235,6 +393,7 @@ body {
   background: var(--entry);
   border-radius: 0;
   box-shadow: 2px 2px 0 rgba(122,0,0,.1);
+  font-family: "KaiTi", "STKaiti", serif;
 }
 .pagination a:hover {
   border-color: var(--primary);
@@ -247,14 +406,23 @@ body {
   font-family: "KaiTi", "STKaiti", serif;
 }
 
-/* ---------- 普通单篇（非大字报）正文 ---------- */
-.post-single .post-content {
-  font-family: "STZhongsong", "SimSun", "Songti SC", "Noto Serif SC", serif;
-  line-height: 1.9;
+/* ---------- 顶部返回链接 ---------- */
+.top-link {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--primary);
+  text-decoration: none;
 }
+.top-link:hover { border-color: var(--primary); }
 
 /* ---------- 移动端微调 ---------- */
 @media (max-width: 640px) {
   .home-info.first-entry { padding: 30px 18px 26px; }
   .post-entry { padding: 16px 16px; }
+  /* PaperMod 移动端会把 header 折叠成侧栏，汉堡按钮保持红黑 */
+  .nav {
+    background: var(--theme);
+    border-bottom: 2px double var(--primary);
+  }
 }
